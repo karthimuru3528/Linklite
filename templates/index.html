@@ -1,0 +1,243 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkLite - Smart URL Shortener</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="brand">
+            <span class="brand-icon">↗</span>
+            LinkLite<span class="dot">.</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="#history">My Links</a>
+        </div>
+
+        <a href="#shortener" class="nav-button">Get Started ↗</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <div class="tag">
+                ✨ SMART LINK MANAGEMENT
+            </div>
+
+            <h1>
+                Short Links.<br>
+                <span>Big Possibilities.</span>
+            </h1>
+
+            <p class="hero-description">
+                Transform long, messy URLs into clean and powerful
+                links that are easy to share anywhere.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#shortener" class="primary-btn">
+                    Shorten a Link →
+                </a>
+                <a href="#features" class="secondary-btn">
+                    Explore Features
+                </a>
+            </div>
+
+            <div class="trust-text">
+                ⚡ Fast &nbsp; • &nbsp; 🔒 Reliable &nbsp; • &nbsp; 🎯 Simple
+            </div>
+
+        </div>
+
+        <div class="hero-visual">
+            <div class="floating-card">
+                <div class="card-top">
+                    <span>🔗</span>
+                    <span class="live">● LIVE</span>
+                </div>
+
+                <p class="small-label">YOUR LONG URL</p>
+                <div class="fake-url">
+                    example.com/very-long-website-address...
+                </div>
+
+                <div class="arrow-down">↓</div>
+
+                <p class="small-label">YOUR SHORT URL</p>
+                <div class="fake-short">
+                    linklite.com/aB12xY
+                </div>
+
+                <div class="success-text">
+                    ✓ Ready to share!
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- URL Shortener -->
+    <section class="shortener-section" id="shortener">
+
+        <div class="section-heading">
+            <span class="section-tag">CREATE YOUR LINK</span>
+            <h2>Make your URL shorter</h2>
+            <p>Paste your long link below and get a short one instantly.</p>
+        </div>
+
+        <div class="shortener-card">
+
+            <label for="longUrl">Enter your destination URL</label>
+
+            <div class="input-wrapper">
+                <span>🔗</span>
+                <input
+                    type="url"
+                    id="longUrl"
+                    placeholder="https://example.com/your-very-long-url"
+                >
+            </div>
+
+            <button id="shortenBtn" onclick="shortenURL()">
+                Shorten URL <span>→</span>
+            </button>
+
+            <p class="input-note">
+                ✨ Your unique short link will be ready in seconds.
+            </p>
+
+            <!-- Result -->
+            <div id="result" class="result hidden">
+
+                <div class="result-heading">
+                    <span>🎉 Your link is ready!</span>
+                    <span class="success-badge">SUCCESS</span>
+                </div>
+
+                <div class="result-box">
+                    <a id="shortUrl" href="#" target="_blank"></a>
+
+                    <button id="copyBtn" onclick="copyURL()">
+                        Copy
+                    </button>
+                </div>
+
+                <a id="visitBtn" href="#" target="_blank"
+                   class="visit-link">
+                    Open shortened link ↗
+                </a>
+
+            </div>
+
+            <p id="message"></p>
+
+        </div>
+
+    </section>
+
+    <!-- Statistics -->
+    <section class="stats-section">
+
+        <div class="stat-card">
+            <div class="stat-icon purple">🔗</div>
+            <h2 id="totalLinks">0</h2>
+            <p>Links Created</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon blue">⚡</div>
+            <h2>Instant</h2>
+            <p>Link Generation</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon green">✓</div>
+            <h2>100%</h2>
+            <p>Easy to Use</p>
+        </div>
+
+    </section>
+
+    <!-- Features -->
+    <section class="features-section" id="features">
+
+        <div class="section-heading">
+            <span class="section-tag">WHY LINKLITE?</span>
+            <h2>Everything you need</h2>
+            <p>Simple tools to make link sharing easier.</p>
+        </div>
+
+        <div class="features-grid">
+
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Lightning Fast</h3>
+                <p>Generate short links within seconds with our simple system.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>Reliable Links</h3>
+                <p>Your original URLs are safely stored in the database.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h3>Mobile Friendly</h3>
+                <p>Enjoy a smooth experience across mobile and desktop devices.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Recent History -->
+    <section class="history-section" id="history">
+
+        <div class="history-heading">
+            <div>
+                <span class="section-tag">YOUR ACTIVITY</span>
+                <h2>Recent Links</h2>
+                <p>Your recently created links on this device.</p>
+            </div>
+
+            <button class="clear-btn" onclick="clearHistory()">
+                Clear History
+            </button>
+        </div>
+
+        <div id="historyList" class="history-list">
+            <div class="empty-history">
+                <span>🔗</span>
+                <p>No links created yet.</p>
+                <small>Your shortened links will appear here.</small>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-brand">↗ LinkLite.</div>
+        <p>Making long links short and simple.</p>
+        <small>© 2026 LinkLite. Built with Flask, Python & SQLite.</small>
+    </footer>
+
+    <script src="/static/script.js"></script>
+
+</body>
+</html>
