@@ -1,0 +1,5 @@
+from flask import Flask, render_template, request, redirect, jsonify
+import sqlite3
+import string
+import random
+from urllib.parse import urlparse
