@@ -103,7 +103,7 @@ http://127.0.0.1:5000/aB12xY
 - Cloud database integration.
 ## Web Link
 
-[Website Link](https://github.com/karthimuru3528/Linklite.git)
+[Website Link](https://linklite-bwgi.onrender.com/)
 
 ##Demo video
 
